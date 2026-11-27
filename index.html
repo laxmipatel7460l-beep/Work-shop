@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade Six | Command & Admin System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+</body>
+
+<body>
+  <!-- टॉप नेविगेशन बार -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-box">
+        <div class="logo">G6</div>
+        <div>
+          <h1>Grade Six</h1>
+          <span>6-Seat Core Team System</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="open-main-btn" class="btn-ghost active-tab">Main Panel</button>
+        <button type="button" id="open-admin-btn" class="btn-ghost">Admin Panel</button>
+        <button type="button" id="open-leader-btn" class="btn-ghost">Leader Panel</button>
+        <button type="button" id="login-modal-btn" class="btn-login">Login</button>
+        <button type="button" id="logout-btn" class="btn-logout hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="global-alert" class="alert-bar hidden"></div>
+
+  <main class="container">
+    <!-- ==================== 1. FRONT MAIN PANEL ==================== -->
+    <section id="main-panel" class="view-section">
+      <div class="hero-card">
+        <div>
+          <h2>Grade Six — 6 Admin Seats</h2>
+          <p>अभी सभी 6 सीटें खाली हैं। एडमिन बनने के लिए अप्लाई करें; फाइनल अप्रूवल और कंट्रोल सिर्फ़ लीडर के पास है।</p>
+        </div>
+        <span id="seats-badge" class="badge">0 / 6 Filled</span>
+      </div>
+
+      <!-- 6 एडमिन स्लॉट बॉक्सेस -->
+      <div id="six-slots-grid" class="slots-grid"></div>
+
+      <!-- Apply for Admin फॉर्म -->
+      <div class="card">
+        <h3>Apply for Admin</h3>
+        <p class="muted">अपना नाम, चाहा गया रोल, स्किल्स और संपर्क विवरण भरकर आवेदन भेजें।</p>
+
+        <form id="apply-form" class="form-grid">
+          <div class="field">
+            <label for="app-name">पूरा नाम</label>
+            <input type="text" id="app-name" placeholder="जैसे: रोहित शर्मा" required />
+          </div>
+
+          <div class="field">
+            <label for="app-role">रोल</label>
+            <select id="app-role">
+              <option value="Frontend Developer">Frontend Developer</option>
+              <option value="Backend & Database">Backend & Database</option>
+              <option value="Python & Automation">Python & Automation</option>
+              <option value="API & Cloud Engineer">API & Cloud Engineer</option>
+              <option value="Testing & QA">Testing & QA</option>
+              <option value="Project & Docs Lead">Project & Docs Lead</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="app-skills">मुख्य स्किल्स</label>
+            <input type="text" id="app-skills" placeholder="HTML, CSS, JS, SQL, Python" required />
+          </div>
+
+          <div class="field">
+            <label for="app-contact">संपर्क (फ़ोन / ID)</label>
+            <input type="text" id="app-contact" placeholder="मोबाइल या यूज़रनेम" required />
+          </div>
+
+          <button type="submit" class="btn-primary">Apply for Admin</button>
+        </form>
+        <p id="apply-status" class="status-text"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ADMIN PANEL ==================== -->
+    <section id="admin-panel" class="view-section hidden">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Admin Panel — आज के टास्क मैनेजर</h2>
+            <p class="muted">यहाँ से एडमिन टीम आज के टास्क जोड़ सकती है और देख सकती है कि किसका काम पूरा हुआ या नहीं।</p>
+          </div>
+          <span id="active-session-tag" class="session-pill">Guest</span>
+        </div>
+
+        <form id="daily-task-form" class="form-grid">
+          <div class="field">
+            <label for="task-title">आज का टास्क</label>
+            <input type="text" id="task-title" placeholder="जैसे: Database Schema और Login API" required />
+          </div>
+
+          <div class="field">
+            <label for="task-member">अप्रूव्ड एडमिन सदस्य</label>
+            <select id="task-member" required>
+              <option value="">पहले लीडर द्वारा अप्रूव सदस्य चुनें</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="task-status">आज की स्थिति</label>
+            <select id="task-status">
+              <option value="Not Completed">Not Completed</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">टास्क जोड़ें</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>सदस्य</th>
+                <th>रोल</th>
+                <th>आज का टास्क</th>
+                <th>स्टेटस</th>
+                <th>अपडेट / हटाएं</th>
+              </tr>
+            </thead>
+            <tbody id="daily-task-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LEADER PANEL (ONLY LEADER) ==================== -->
+    <section id="leader-panel" class="view-section hidden">
+      <div class="card leader-banner">
+        <div>
+          <h2>Leader Panel — Exclusive Control</h2>
+          <p class="muted">सिर्फ़ टीम लीडर के लिए: एप्लिकेशन अप्रूव/रिजेक्ट करें, रोल दें या हटाएं, और एडमिन टीम को नियंत्रित करें।</p>
+        </div>
+        <span class="leader-chip">Leader Only</span>
+      </div>
+
+      <!-- पेंडिंग एप्लिकेशन्स -->
+      <div class="card">
+        <h3>Pending Admin Applications</h3>
+        <div id="pending-apps-list" class="stack-list"></div>
+      </div>
+
+      <!-- अप्रूव्ड एडमिन टीम कंट्रोल -->
+      <div class="card">
+        <h3>Approved Admin Team (Role & Access Control)</h3>
+        <div id="leader-team-list" class="stack-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== LOGIN MODAL ==================== -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Grade Six Login</h3>
+        <button type="button" id="close-modal-btn" class="icon-btn">✕</button>
+      </div>
+
+      <form id="login-form" class="modal-form">
+        <div class="field">
+          <label for="login-type">लॉगिन प्रकार</label>
+          <select id="login-type">
+            <option value="leader">Leader Login (Only Leader)</option>
+            <option value="admin">Admin Login (Approved Admins)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="login-key">Access Key / Name</label>
+          <input type="text" id="login-key" placeholder="Leader के लिए: LEADER-G6 | Admin के लिए: अपना नाम" required />
+        </div>
+
+        <button type="submit" class="btn-primary full-btn">Login करें</button>
+        <p id="login-error" class="error-text"></p>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
